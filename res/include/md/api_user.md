@@ -27,10 +27,16 @@ There are two ways to log in:
    login_link_sent (HTTP 202). The link contains the `link_login_user_id` and
    `link_login_id` parameters, which are sent to this same endpoint to complete
    the login. When the `username` field contains an e-mail address the link is
-   sent to that address, this also works with an address which is still waiting
-   for verification and using the link verifies it. When it contains a username
-   the link is sent to the first address on the account. This is how a lost
-   password is recovered.
+   sent to that address. When it contains a username the link is sent to the
+   first address on the account. This is how a lost password is recovered.
+
+An address which is still waiting for verification can't be used to log in. A
+link is only sent to it when the request has the `password` too, the response
+is then login_link_sent instead of a login. Using that link verifies the
+address and logs in. Without the password the email_address_not_verified error
+is returned. Accounts which were registered before 24 August 2026 and never
+verified an address are the exception: they can log in with their username and
+password, and get a link without a password.
 
 Accounts with two-factor authentication enabled need two of these three proofs
 of identity, any combination will do:
@@ -94,6 +100,7 @@ Value                     | HTTP status | Description
 user_not_found            | 404         | No account exists with this username or e-mail address
 password_incorrect        | 400         | The entered password is not correct for this account
 no_login_method_available | 400         | No password was entered and the account has no e-mail address to send a login link to
+email_address_not_verified | 403        | The e-mail address is not verified yet, send the password too to receive a new verification link
 otp_required              | 400         | The account has two-factor authentication enabled, a second proof of identity is required
 otp_incorrect             | 400         | The entered one-time password is not correct
 login_link_sent           | 202         | Not an error, a login link was e-mailed to the user

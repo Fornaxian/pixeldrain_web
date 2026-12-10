@@ -241,7 +241,11 @@ onMount(async () => {
 		When you recover a lost password we send a login link to your e-mail
 		address. Click the link to log in to your account, then set a new
 		password in the account settings. If the link did not arrive, please
-		check your spam folder. This also works with an address which is not
-		verified yet, clicking the link verifies it.
+		check your spam folder.
+	</p>
+	<p>
+		An e-mail address which is not verified yet can't be used to log in.
+		Enter it together with your password and we will send a new
+		verification link.
 	</p>
 </section>
