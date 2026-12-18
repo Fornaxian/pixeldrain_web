@@ -72,19 +72,23 @@ onMount(() => get_page())
 	<header>
 		<h1>{title}</h1>
 
-		<div class="tab_bar">
-			{#each pages as page}
-				{#if !page.hidden}
-					<a class="button"
-						href="{page.path}"
-						class:button_highlight={current_page && page.path === current_page.path}
-						onclick={e => {e.preventDefault(); navigate(page)}}>
-						<i class="icon i_{page.icon}"></i>
-						<span>{page.title}</span>
-					</a>
-				{/if}
-			{/each}
-		</div>
+		<!-- A hidden page is not in the menu, so the menu has nothing to
+		highlight. It's a page of its own, like the OAuth approval page -->
+		{#if !current_page.hidden}
+			<div class="tab_bar">
+				{#each pages as page}
+					{#if !page.hidden}
+						<a class="button"
+							href="{page.path}"
+							class:button_highlight={page.path === current_page.path}
+							onclick={e => {e.preventDefault(); navigate(page)}}>
+							<i class="icon i_{page.icon}"></i>
+							<span>{page.title}</span>
+						</a>
+					{/if}
+				{/each}
+			</div>
+		{/if}
 	</header>
 {/if}
 
