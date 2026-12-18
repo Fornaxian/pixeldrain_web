@@ -262,7 +262,7 @@ onDestroy(() => {
 		</table>
 	</div>
 	<p>
-		Cache threshold: {formatDataVolume(status.cache_threshold, 4)}
+		Cache threshold: {status.cache_threshold.toFixed(2)} downloads
 	</p>
 
 	<h3>Socket stats</h3>

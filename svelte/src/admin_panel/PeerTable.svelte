@@ -152,7 +152,7 @@ let all_reachable = $derived(peers.reduce((acc, val) => {
 					<td>{peer.network_ratio.toFixed(2)}</td>
 					<td>{formatDataVolume(peer.avg_network_total, 3)}/s</td>
 					<td>{Math.round(peer.usage_percent)}%</td>
-					<td>{formatDataVolume(peer.cache_threshold, 3)}</td>
+					<td>{peer.cache_threshold.toFixed(2)}</td>
 					<td>{formatDataVolume(peer.free_space, 3)}</td>
 					<td>{formatDataVolume(peer.min_free_space, 3)}</td>
 					{#if !all_reachable}
@@ -179,7 +179,7 @@ let all_reachable = $derived(peers.reduce((acc, val) => {
 				<td>{rows.reduce((acc, val) => acc += val.network_ratio, 0).toFixed(2)}</td>
 				<td>{formatDataVolume(rows.reduce((acc, val) => acc += val.avg_network_total, 0), 3)}/s</td>
 				<td>{Math.round(rows.reduce((acc, val) => acc += val.usage_percent, 0))}%</td>
-				<td>{formatDataVolume(rows.reduce((acc, val) => acc += val.cache_threshold, 0), 4)}</td>
+				<td>{rows.reduce((acc, val) => acc += val.cache_threshold, 0).toFixed(2)}</td>
 				<td>{formatDataVolume(rows.reduce((acc, val) => acc += val.free_space, 0), 4)}</td>
 				<td>{formatDataVolume(rows.reduce((acc, val) => acc += val.min_free_space, 0), 3)}</td>
 				{#if !all_reachable}<td></td>{/if}
@@ -198,7 +198,7 @@ let all_reachable = $derived(peers.reduce((acc, val) => {
 				<td>{(rows.reduce((acc, val) => acc += val.network_ratio, 0) / rows.length).toFixed(2)}</td>
 				<td>{formatDataVolume(rows.reduce((acc, val) => acc += val.avg_network_total, 3) / rows.length, 4)}/s</td>
 				<td>{Math.round(rows.reduce((acc, val) => acc += val.usage_percent, 0) / rows.length)}%</td>
-				<td>{formatDataVolume(rows.reduce((acc, val) => acc += val.cache_threshold, 0) / rows.length, 4)}</td>
+				<td>{(rows.reduce((acc, val) => acc += val.cache_threshold, 0) / rows.length).toFixed(2)}</td>
 				<td>{formatDataVolume(rows.reduce((acc, val) => acc += val.free_space, 0) / rows.length, 4)}</td>
 				<td>{formatDataVolume(rows.reduce((acc, val) => acc += val.min_free_space, 0) / rows.length, 3)}</td>
 				{#if !all_reachable}<td></td>{/if}
