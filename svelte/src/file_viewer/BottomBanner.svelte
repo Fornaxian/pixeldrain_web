@@ -1,7 +1,7 @@
 <script>
 import { onMount } from "svelte"
 
-let ad_type = ""
+let ad_type = "nova.storage"
 
 onMount(() => {
 	// 40% pixeldrain socials
@@ -19,7 +19,17 @@ onMount(() => {
 })
 </script>
 
-{#if ad_type === "patreon_support"}
+{#if ad_type === "nova.storage"}
+
+	<a class="banner nova" href="https://nova.storage" target="_blank">
+		<img src="/res/img/nova.svg" alt="Nova logo"/>
+		<div>
+			<b>Introducing Nova.storage</b><br/>
+			€19.20/year for 1 TB storage • S3 API • FTP • rclone
+		</div>
+	</a>
+
+{:else if ad_type === "patreon_support"}
 
 	<div class="banner support_banner">
 		<span style="display: block; margin-bottom: 2px;">
@@ -103,6 +113,26 @@ onMount(() => {
 	transform-origin: 0 0;
 	font-size: 1.2em;
 	line-height: 1.2em;
+}
+.nova {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	/* No auto margin, so the background spans the whole page width */
+	margin: 0;
+	padding: 4px;
+	text-align: center;
+	text-decoration: none;
+	/* Nova's dark theme: gray with two mint glows */
+	color: #e6e8ef;
+	background:
+		radial-gradient(ellipse 40% 250% at 25% 0%, #49dfa040, transparent),
+		radial-gradient(ellipse 40% 250% at 75% 100%, #49dfa040, transparent),
+		#15161c;
+}
+.nova > img {
+	height: 2.4em;
 }
 .center {
 	text-align: center;
